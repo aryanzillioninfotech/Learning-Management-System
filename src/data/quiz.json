@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "question": "What hook is used to manage local component state?",
+    "options": ["useEffect", "useState", "useMemo", "useRef"],
+    "correctAnswer": "useState"
+  },
+  {
+    "id": 2,
+    "question": "What keyword is used to define a generic in TypeScript?",
+    "options": ["T", "type", "generic", "interface"],
+    "correctAnswer": "T"
+  }
+]

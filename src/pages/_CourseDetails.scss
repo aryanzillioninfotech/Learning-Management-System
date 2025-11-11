@@ -1,0 +1,113 @@
+// ==============================
+// 📘 Course Details Page Styling
+// ==============================
+.course-details {
+  min-height: 100vh;
+  padding: 2rem 3rem;
+  background: var(--details-bg, #f8fafc);
+  color: var(--details-text, #1e293b);
+  transition: background 0.3s ease, color 0.3s ease;
+
+  // ---- Title ----
+  h5 {
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+    margin-bottom: 1rem;
+    color: var(--details-title, #1e293b);
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    }
+  }
+
+  // ---- Progress Bar ----
+  .MuiLinearProgress-root {
+    height: 10px !important;
+    border-radius: 5px !important;
+    background-color: #e2e8f0 !important;
+    margin: 1.2rem 0 !important;
+
+    .MuiLinearProgress-bar {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
+      border-radius: 5px !important;
+    }
+  }
+
+  // ---- Lesson List ----
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+
+    p {
+      font-size: 1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+
+      &:hover {
+        transform: translateX(4px);
+        border-left: 4px solid #3b82f6;
+        background: #f0f9ff;
+      }
+    }
+  }
+
+  // ---- Button ----
+  .MuiButton-root {
+    font-weight: 600 !important;
+    text-transform: none !important;
+    padding: 0.6rem 1.6rem !important;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25) !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: linear-gradient(135deg, #2563eb, #0891b2) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(59, 130, 246, 0.35) !important;
+    }
+  }
+
+  // 🌙 Dark Mode
+  [data-theme="dark"] & {
+    --details-bg: #0f172a;
+    --details-text: #f8fafc;
+    --details-title: #f1f5f9;
+
+    .lesson-list p {
+      background: #1e293b;
+      color: #f8fafc;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+
+      &:hover {
+        background: #334155;
+        border-left-color: #38bdf8;
+      }
+    }
+  }
+
+  // 📱 Responsive
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+    h5 {
+      font-size: 1.3rem;
+    }
+    .MuiButton-root {
+      width: 100%;
+    }
+  }
+}

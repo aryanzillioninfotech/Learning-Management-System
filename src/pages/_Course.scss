@@ -1,0 +1,63 @@
+// ==============================
+// 🎓 Courses Page Styling
+// ==============================
+.courses-page {
+  min-height: 100vh;
+  padding: 2rem 3rem;
+  background: var(--page-bg, #f8fafc);
+  color: var(--page-text, #1e293b);
+  transition: background 0.3s ease, color 0.3s ease;
+
+  // ---- Header ----
+  h4 {
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 50%;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    }
+  }
+
+  // ---- Course List ----
+  .MuiBox-root {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: flex-start;
+  }
+
+  // ---- Loading Spinner ----
+  .MuiCircularProgress-root {
+    display: block;
+    margin: 8rem auto;
+    color: #3b82f6 !important;
+  }
+
+  // 🌙 Dark mode
+  [data-theme="dark"] & {
+    --page-bg: #0f172a;
+    --page-text: #f8fafc;
+
+    h4::after {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+    }
+  }
+
+  // 📱 Responsive
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+    .MuiBox-root {
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+// ==============================
+// 📊 Progress Chart Styling
+// ==============================
+.progress-chart {
+  width: 220px;
+  height: 220px;
+  background: var(--chart-bg, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+
+//   &:hover {
+//     transform: translateY(-5px);
+//     box-shadow: 0 10px 24px rgba(59, 130, 246, 0.25);
+//   }
+
+  /* 🌀 Subtle gradient glow behind chart */
+  &::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      rgba(59, 130, 246, 0.15),
+      transparent 70%
+    );
+    z-index: 0;
+    transition: opacity 0.4s ease;
+  }
+
+//   &:hover::before {
+//     opacity: 1;
+//   }
+
+  /* The Recharts canvas */
+  .recharts-wrapper {
+    z-index: 1;
+    transition: transform 0.3s ease;
+  }
+
+//   &:hover .recharts-wrapper {
+//     transform: scale(1.05);
+//   }
+
+  /* Optional label styling */
+  text {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    fill: var(--chart-text, #1e293b);
+  }
+
+  /* Tooltip style override */
+  .recharts-tooltip-wrapper {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    color: #1e293b;
+  }
+
+  /* 🌙 Dark mode support */
+  [data-theme="dark"] & {
+    --chart-bg: #1e293b;
+    --chart-text: #f1f5f9;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+
+    &::before {
+      background: radial-gradient(
+        circle at center,
+        rgba(14, 165, 233, 0.25),
+        transparent 70%
+      );
+    }
+
+    .recharts-tooltip-wrapper {
+      color: #f1f5f9;
+    }
+  }
+
+  /* 📱 Responsive */
+  @media (max-width: 768px) {
+    width: 180px;
+    height: 180px;
+    padding: 0.8rem;
+
+    &::before {
+      width: 130px;
+      height: 130px;
+    }
+  }
+}

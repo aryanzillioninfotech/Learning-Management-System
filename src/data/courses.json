@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "title": "React Fundamentals",
+    "description": "Learn the basics of React including components, hooks, and state.",
+    "category": "Frontend",
+    "lessons": [
+      { "id": 1, "title": "Intro to React" },
+      { "id": 2, "title": "JSX & Components" },
+      { "id": 3, "title": "Hooks Overview" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Advanced TypeScript",
+    "description": "Deep dive into TypeScript with generics, utility types, and interfaces.",
+    "category": "Programming",
+    "lessons": [
+      { "id": 1, "title": "Interfaces & Types" },
+      { "id": 2, "title": "Generics in Practice" },
+      { "id": 3, "title": "Advanced Patterns" }
+    ]
+  }
+]
