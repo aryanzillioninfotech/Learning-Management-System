@@ -25,7 +25,7 @@ export const Quiz = () => {
       <form onSubmit={handleSubmit(onSubmit)}>
         {data?.map((q) => (
           <Box key={q.id} className="question-card">
-            <Typography>{q.question}</Typography>
+            <Typography className="quiz-question">{q.question}</Typography>
             <RadioGroup>
               {q.options.map((opt) => (
                 <FormControlLabel

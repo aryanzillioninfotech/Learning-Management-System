@@ -48,11 +48,13 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     }
 
-    .MuiTypography-root {
+    // ✅ Question text color adapts to theme
+    .quiz-question {
       font-size: 1.1rem;
       font-weight: 600;
       margin-bottom: 0.8rem;
-      color: #1e293b;
+      color: var(--quiz-text, #1e293b);
+      transition: color 0.3s ease;
     }
 
     // ---- Options ----
@@ -113,6 +115,10 @@
       color: #f8fafc;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 
+      .quiz-question {
+        color: var(--quiz-text, #f8fafc);
+      }
+
       .MuiFormControlLabel-root {
         background: #334155;
         color: #f1f5f9;
@@ -127,9 +133,11 @@
   // 📱 Responsive
   @media (max-width: 768px) {
     padding: 1.5rem;
+
     h4 {
       font-size: 1.4rem;
     }
+
     .MuiButton-root {
       width: 100%;
       text-align: center;
